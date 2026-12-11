@@ -197,7 +197,7 @@ function setupCopyEmail() {
 }
 
 // ---------- 4. NOTES FILTER ----------
-// Buttons have data-filter="stork". Notes have data-tags="stork learning".
+// Buttons have data-filter="laufl". Notes have data-tags="laufl learning".
 function setupNotesFilter() {
   const buttons = document.querySelectorAll(".filter");
   const notes = document.querySelectorAll("[data-tags]");

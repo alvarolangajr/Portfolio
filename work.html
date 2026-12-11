@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Work · Alvaro Langa Jr.</title>
-  <meta name="description" content="Case studies of Stork and EDMA, plus coursework and tools.">
+  <meta name="description" content="Case studies of Laufl and EDMA, plus coursework and tools.">
   <!-- Apply a saved dark/light choice before the page paints (avoids a white flash) -->
   <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); if (sessionStorage.getItem("lang") === "pt") document.documentElement.classList.add("lang-pt"); } catch (e) {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,17 +51,17 @@
       <h1 class="h-page" data-split>Things I've built, and what I'm <span class="accent-text">building now.</span></h1>
     </section>
 
-    <!-- Stork case study -->
-    <article id="stork" class="tile tile--accent anim" style="--d: 900ms; scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 28px">
+    <!-- Laufl case study -->
+    <article id="laufl" class="tile tile--accent anim" style="--d: 900ms; scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 28px">
       <div class="tile-head"><span class="eyebrow">Case study · App · 2026</span><span class="pill pill--glass">v2.6 · beta</span></div>
       <div>
-        <h2 class="h-xl">Stork</h2>
+        <h2 class="h-xl">Laufl</h2>
         <p class="lead" style="margin-top: 12px; opacity: 0.92">A language-learning app for people learning German. I started it while learning German myself in Berlin.</p>
       </div>
-      <div class="shot">[SCREENSHOT OR SHORT VIDEO OF STORK]</div>
+      <div class="shot">[SCREENSHOT OR SHORT VIDEO OF LAUFL]</div>
       <div class="case-grid">
         <div><h3>What I built</h3><ul><li>Sign-up, login and guest access</li><li>Supabase database and auth, hosted in Frankfurt so user data stays in the EU</li><li>Lessons and progress tracking</li></ul></div>
-        <div><h3>What I learned</h3><p>I tested Stork against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.</p></div>
+        <div><h3>What I learned</h3><p>I tested Laufl against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.</p></div>
         <div><h3>What's next</h3><ul><li>Deploy on AWS</li><li>Security hardening</li><li>Email, privacy policy and launch</li></ul></div>
       </div>
       <div class="chips"><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Auth</span><span class="chip">AWS (next)</span></div>
@@ -92,6 +92,10 @@
         <div class="tile-head"><span class="eyebrow">Coursework · Java</span><span aria-hidden="true">↗</span></div>
         <div><h2 class="h-md">Password Manager</h2><p class="muted" style="margin-top: 8px">A desktop app for storing credentials safely.</p></div>
       </a>
+      <a class="tile tile-link compact grow-1 anim on-scroll" style="--d: 1350ms" href="https://github.com/alvarolangajr/LaMusica">
+        <div class="tile-head"><span class="eyebrow">Personal project · Python</span><span aria-hidden="true">↗</span></div>
+        <div><h2 class="h-md">LaMusica</h2><p class="muted" style="margin-top: 8px">A Flask app that analyses song lyrics, pulling data from an external API and showing the results in interactive charts.</p></div>
+      </a>
     </div>
 
     <!-- Toolkit -->
@@ -99,9 +103,10 @@
       <h2 class="h-md">Toolkit</h2>
       <p class="muted" style="margin-top: 6px">What I build with day to day.</p>
       <div class="row" style="margin-top: 20px">
-        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Programming languages</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">JavaScript</span></div></div>
-        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Frameworks and services</p><div class="chips"><span class="chip">Flask</span><span class="chip">Node / Express</span><span class="chip">Supabase</span></div></div>
-        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Tools</p><div class="chips"><span class="chip">Git and GitHub</span><span class="chip">VS Code</span><span class="chip">Lenovo Legion 5</span></div></div>
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Programming languages</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">HTML / CSS</span></div></div>
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Frameworks and services</p><div class="chips"><span class="chip">Flask</span><span class="chip">Node / Express</span><span class="chip">REST APIs</span><span class="chip">Chart.js</span></div></div>
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Databases</p><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL (Supabase)</span><span class="chip">SQLite</span><span class="chip">MongoDB</span></div></div>
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Tools</p><div class="chips"><span class="chip">Git and GitHub</span><span class="chip">VS Code</span><span class="chip">Jira</span></div></div>
       </div>
     </section>
   </main>
