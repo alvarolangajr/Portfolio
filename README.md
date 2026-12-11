@@ -1,37 +1,42 @@
-# Alvaro Langa Junior
+# Alvaro Langa Junior — Portfolio
 
-Computer Science student • Web developer • Building practical software projects
+Computer Science student at GISMA in Berlin, from Mozambique. I build apps, write about what breaks, and learn in public.
 
-## About Me
+**Live site:** https://me.alvarojr.workers.dev
 
-I’m a Computer Science student with a growing interest in web development, software design, and building useful digital experiences. My portfolio showcases my background, technical skills, and the projects I’ve worked on so far.
+## Pages
 
-## What’s Inside
+- **Home** — a summary of everything: projects, notes, what I'm doing now
+- **About** — background, where I'm heading, languages, experience
+- **Work** — case studies (Stork, EDMA), coursework and toolkit
+- **Notes** — short write-ups, with a filter by topic
+- **Memories** — photo albums
 
-- Portfolio website overview
-- My education and experience
-- Skills and tools I use
-- Featured projects
-- Contact information
+## Features
 
-## Tech Stack
+- English and Portuguese, switched with the flag button (English by default)
+- Dark mode that remembers the visitor's choice
+- Pages switch without reloading, with a sliding menu pill
+- Word-by-word headline animation and tiles that animate in on scroll
+- A ☰ menu on phones, an icon bar on larger screens
+- Respects "reduce motion" system settings
 
-- HTML5
-- CSS3
-- JavaScript
+## Tech
 
-## Featured Projects
+Plain HTML, CSS and JavaScript — no framework, no build step.
 
-- **Bank System** — Java project for banking operations and object-oriented structure.
-- **E-commerce Web App** — Responsive front-end shopping experience.
-- **Password Manager** — Security-focused credential management project.
+```
+index.html, about.html, work.html, notes.html, memories.html
+css/styles.css        colours, layout, dark mode, animations
+js/main.js            language, dark mode, animations, page switching, menus
+js/translations.js    English → Portuguese text
+assets/               CV, tab icons
+```
+
+To run it locally, open `index.html` in a browser (page switching without reloads needs a web server, e.g. `python -m http.server`).
 
 ## Contact
 
 - Email: alangajr05@gmail.com
 - LinkedIn: [alvaro-langa-jr](https://linkedin.com/in/alvaro-langa-jr)
 - GitHub: [alvarolangajr](https://github.com/alvarolangajr)
-
-## Goals
-
-I’m currently improving my front-end skills, building stronger projects, and learning how to create more polished and user-friendly interfaces.

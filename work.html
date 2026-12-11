@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Work · Alvaro Langa Jr.</title>
+  <meta name="description" content="Case studies of Stork and EDMA, plus coursework and tools.">
+  <!-- Apply a saved dark/light choice before the page paints (avoids a white flash) -->
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); if (sessionStorage.getItem("lang") === "pt") document.documentElement.classList.add("lang-pt"); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;display=swap">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Alvaro<span>.</span></a>
+      <nav class="nav" aria-label="Main">
+        <span class="nav-indicator no-slide" style="--x: 101px" aria-hidden="true"></span>
+      <a class="nav-link" href="index.html" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+      <a class="nav-link" href="about.html" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></a>
+      <a class="nav-link is-active" href="work.html" data-tip="Work" aria-label="Work" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></a>
+      <a class="nav-link" href="notes.html" data-tip="Notes" aria-label="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M9.5 8h5"></path><path d="M9.5 12H16"></path><path d="M9.5 16H14"></path></svg></a>
+      <a class="nav-link" href="memories.html" data-tip="Memories" aria-label="Memories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button class="theme-toggle" type="button" data-tip="Dark mode" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button>
+      </nav>
+      <button class="lang-toggle" type="button" data-tip="Português" aria-label="Mudar para português"><svg class="flag flag-pt" viewBox="0 0 30 30" aria-hidden="true"><rect width="12" height="30" fill="#046A38"></rect><rect x="12" width="18" height="30" fill="#DA291C"></rect><circle cx="12" cy="15" r="6.6" fill="none" stroke="#FFE900" stroke-width="1.3"></circle><path d="M5.8 13.2 Q12 11.4 18.2 13.2 M5.6 16.6 Q12 18.6 18.4 16.6" fill="none" stroke="#FFE900" stroke-width=".9"></path><path d="M8.3 11h7.4v5.2a3.7 3.7 0 0 1-7.4 0z" fill="#DA291C" stroke="#FFFFFF" stroke-width=".35"></path><rect x="8.55" y="11.45" width=".9" height=".9" fill="#FFE900"></rect><rect x="14.55" y="11.45" width=".9" height=".9" fill="#FFE900"></rect><rect x="8.55" y="13.55" width=".9" height=".9" fill="#FFE900"></rect><rect x="14.55" y="13.55" width=".9" height=".9" fill="#FFE900"></rect><rect x="8.95" y="16.05" width=".9" height=".9" fill="#FFE900"></rect><rect x="14.15" y="16.05" width=".9" height=".9" fill="#FFE900"></rect><rect x="11.55" y="18.15" width=".9" height=".9" fill="#FFE900"></rect><path d="M9.9 12.1h4.2v3.9a2.1 2.1 0 0 1-4.2 0z" fill="#FFFFFF"></path><rect x="11.45" y="12.20" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="10.05" y="13.90" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="11.45" y="13.90" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="12.85" y="13.90" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="11.45" y="15.60" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect></svg><svg class="flag flag-gb" viewBox="15 0 30 30" aria-hidden="true"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"></path></clipPath><rect width="60" height="30" fill="#012169"></rect><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></svg></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+    <!-- Phones only: the menu that drops down from the top -->
+    <div class="menu-backdrop" aria-hidden="true"></div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+        <a class="menu-link" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Home</span></a>
+        <a class="menu-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span>About</span></a>
+        <a class="menu-link" href="work.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg><span>Work</span></a>
+        <a class="menu-link" href="notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M9.5 8h5"></path><path d="M9.5 12H16"></path><path d="M9.5 16H14"></path></svg><span>Notes</span></a>
+        <a class="menu-link" href="memories.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg><span>Memories</span></a>
+      <span class="menu-divider" aria-hidden="true"></span>
+      <button class="theme-toggle menu-link" type="button" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="theme-label" data-i18n-skip>Dark mode</span></button>
+    </nav>
+  </header>
+  <main class="wrap stack">
+
+    <section class="tile anim" style="--d: 0ms; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; gap: 20px">
+      <span class="eyebrow">Work</span>
+      <h1 class="h-page" data-split>Things I've built, and what I'm <span class="accent-text">building now.</span></h1>
+    </section>
+
+    <!-- Stork case study -->
+    <article id="stork" class="tile tile--accent anim" style="--d: 900ms; scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 28px">
+      <div class="tile-head"><span class="eyebrow">Case study · App · 2026</span><span class="pill pill--glass">v2.6 · beta</span></div>
+      <div>
+        <h2 class="h-xl">Stork</h2>
+        <p class="lead" style="margin-top: 12px; opacity: 0.92">A language-learning app for people learning German. I started it while learning German myself in Berlin.</p>
+      </div>
+      <div class="shot">[SCREENSHOT OR SHORT VIDEO OF STORK]</div>
+      <div class="case-grid">
+        <div><h3>What I built</h3><ul><li>Sign-up, login and guest access</li><li>Supabase database and auth, hosted in Frankfurt so user data stays in the EU</li><li>Lessons and progress tracking</li></ul></div>
+        <div><h3>What I learned</h3><p>I tested Stork against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.</p></div>
+        <div><h3>What's next</h3><ul><li>Deploy on AWS</li><li>Security hardening</li><li>Email, privacy policy and launch</li></ul></div>
+      </div>
+      <div class="chips"><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Auth</span><span class="chip">AWS (next)</span></div>
+      <div class="btn-row"><a class="btn" style="background: #FFFFFF; color: #15151F" href="#">Try the demo</a><a class="btn" style="background: rgba(255,255,255,0.18)" href="notes.html">Read the build notes</a></div>
+    </article>
+
+    <!-- EDMA case study -->
+    <article id="edma" class="tile tile--amber anim on-scroll" style="--d: 1050ms; scroll-margin-top: 90px; display: flex; flex-direction: column; gap: 28px">
+      <div class="tile-head"><span class="eyebrow">Case study · Client website</span><span class="pill pill--dark">In progress</span></div>
+      <div>
+        <h2 class="h-xl">EDMA</h2>
+        <p class="lead" style="margin-top: 12px">A sales website for a family construction business in Mozambique. Its job is to show what the company has built and turn visitors into leads.</p>
+      </div>
+      <div class="case-grid">
+        <div><h3>Who it's for</h3><p>NGOs and institutions, private companies, and individuals planning a build.</p></div>
+        <div><h3>What it does</h3><ul><li>WhatsApp contact, because that's how clients there reach a business</li><li>Lead forms with Netlify Forms</li><li>SEO and analytics</li></ul></div>
+        <div><h3>Still to do</h3><ul><li>Project gallery with real photos</li><li>A .co.mz domain</li><li>Launch</li></ul></div>
+      </div>
+    </article>
+
+    <!-- Coursework -->
+    <div class="row">
+      <a class="tile tile-link compact grow-1 anim on-scroll" style="--d: 1200ms" href="https://github.com/alvarolangajr/OuroBank">
+        <div class="tile-head"><span class="eyebrow">Coursework · Java</span><span aria-hidden="true">↗</span></div>
+        <div><h2 class="h-md">OuroBank</h2><p class="muted" style="margin-top: 8px">A banking system with accounts and transactions, built to practise object-oriented design.</p></div>
+      </a>
+      <a class="tile tile-link compact grow-1 anim on-scroll" style="--d: 1300ms" href="https://github.com/alvarolangajr/Password-Manager">
+        <div class="tile-head"><span class="eyebrow">Coursework · Java</span><span aria-hidden="true">↗</span></div>
+        <div><h2 class="h-md">Password Manager</h2><p class="muted" style="margin-top: 8px">A desktop app for storing credentials safely.</p></div>
+      </a>
+    </div>
+
+    <!-- Toolkit -->
+    <section class="tile anim on-scroll" style="--d: 1400ms">
+      <h2 class="h-md">Toolkit</h2>
+      <p class="muted" style="margin-top: 6px">What I build with day to day.</p>
+      <div class="row" style="margin-top: 20px">
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Programming languages</p><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">JavaScript</span></div></div>
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Frameworks and services</p><div class="chips"><span class="chip">Flask</span><span class="chip">Node / Express</span><span class="chip">Supabase</span></div></div>
+        <div class="grow-1"><p class="eyebrow" style="margin-bottom: 10px">Tools</p><div class="chips"><span class="chip">Git and GitHub</span><span class="chip">VS Code</span><span class="chip">Lenovo Legion 5</span></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer anim on-scroll" style="--d: 1500ms">
+    <div class="wrap">
+      <span class="serif" style="font-size: 18px">Handcrafted in Berlin since 2026.</span>
+      <button class="copy-email" type="button" data-copy="alangajr05@gmail.com" aria-label="Copy email address alangajr05@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span class="copy-label">alangajr05@gmail.com</span></button>
+    </div>
+  </footer>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
