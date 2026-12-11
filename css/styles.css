@@ -1,0 +1,404 @@
+/* =========================================================
+   Alvaro Langa Jr. — portfolio styles
+   Layout idea: a "bento" of rounded tiles on a soft lavender
+   ground. One shared stylesheet for every page.
+   ========================================================= */
+
+/* 1. DESIGN TOKENS ---------------------------------------
+   Every colour lives here as a variable. Light values first,
+   then dark values. Change a colour once, it changes everywhere. */
+:root {
+  --bg: #E9E9F1;          /* page background            */
+  --bg-glass: rgba(233, 233, 241, 0.82); /* sticky header */
+  --card: #FFFFFF;        /* tiles                       */
+  --ink: #15151F;         /* main text                   */
+  --muted: #5A5A6B;       /* secondary text              */
+  --line: #E0E0EA;        /* dividers                    */
+  --chip: #EDEDF4;        /* small pills, buttons        */
+  --accent: #4B4BE8;      /* Stork blue, links, active   */
+  --on-accent: #FFFFFF;
+  --amber: #F4B63C;       /* EDMA tile                   */
+  --deep: #15151F;        /* the dark "Now" tile         */
+  --deep-muted: #B5B5C6;
+  --ok-bg: #E3F6EC;
+  --ok-ink: #0B5D3B;
+  --ok-dot: #18A35E;
+  --ph-1: #D9D9E6;        /* photo placeholders          */
+  --ph-2: #EADCC2;
+  --ph-3: #D1E4DD;
+
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --gap: 16px;
+  --max: 1240px;
+}
+
+/* Dark values when the visitor's system is dark and they haven't picked light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0E14; --bg-glass: rgba(14, 14, 20, 0.82); --card: #1A1A24;
+    --ink: #F1F1F6; --muted: #A3A3B5; --line: #2C2C3A; --chip: #262634;
+    --accent: #6C6CF5; --deep: #262634; --deep-muted: #A9A9BC;
+    --ok-bg: #12301F; --ok-ink: #86E2AE;
+    --ph-1: #2A2A3A; --ph-2: #3A3326; --ph-3: #22332D;
+    color-scheme: dark;
+  }
+}
+/* Dark values when the visitor clicked the moon (wins over the system) */
+:root[data-theme="dark"] {
+  --bg: #0E0E14; --bg-glass: rgba(14, 14, 20, 0.82); --card: #1A1A24;
+  --ink: #F1F1F6; --muted: #A3A3B5; --line: #2C2C3A; --chip: #262634;
+  --accent: #6C6CF5; --deep: #262634; --deep-muted: #A9A9BC;
+  --ok-bg: #12301F; --ok-ink: #86E2AE;
+  --ph-1: #2A2A3A; --ph-2: #3A3326; --ph-3: #22332D;
+  color-scheme: dark;
+}
+
+/* 2. BASE ------------------------------------------------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* lets JS hide things with el.hidden */
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+/* paints the phone's notch area the same colour as the header */
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg);
+}
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.03em; line-height: 1.05; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+main.is-leaving { opacity: 0; transition: opacity 0.16s ease; } /* old page fades out before the swap */
+.stack { display: flex; flex-direction: column; gap: var(--gap); padding-block: 8px 48px; }
+.row { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.row > * { min-width: 0; }
+
+/* 3. HEADER + ICON NAVIGATION ----------------------------- */
+
+/* Smooth page changes: in browsers that support it (Chrome, Edge, Safari 18+),
+   the new page fades in over the old one instead of flashing.
+   The header and menu are named, so they stay perfectly still. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+.nav { view-transition-name: site-nav; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.2s; }
+
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.site-header .wrap {
+  display: flex; align-items: center;
+  gap: 12px; padding-block: 14px;
+}
+.logo { font-weight: 700; font-size: 19px; text-decoration: none; margin-right: auto; } /* pushes the menu + flag to the right */
+
+/* Language button: a round flag. English page shows Portugal, Portuguese page shows the UK */
+.lang-toggle {
+  position: relative; flex: none;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--card); background: var(--card); cursor: pointer;
+  box-shadow: 0 1px 2px rgba(21, 21, 31, 0.08);
+  transition: transform 0.2s ease;
+}
+.lang-toggle:hover { transform: scale(1.08); }
+.lang-toggle .flag { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.flag-gb { display: none !important; }
+.lang-pt .flag-gb { display: block !important; }
+.lang-pt .flag-pt { display: none !important; }
+.lang-toggle::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 8px); right: 0;
+  padding: 5px 10px; border-radius: 8px;
+  background: var(--ink); color: var(--card);
+  font: 500 13px var(--font-sans); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s;
+}
+.lang-toggle:hover::after, .lang-toggle:focus-visible::after { opacity: 1; }
+.logo span { color: var(--accent); }
+
+.nav {
+  position: relative; /* the sliding pill is placed relative to the bar */
+  display: flex; align-items: center; gap: 4px; padding: 5px;
+  background: var(--card); border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(21, 21, 31, 0.06);
+}
+.nav-link, .theme-toggle {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 44px; height: 44px; padding: 0 11px;
+  border: 0; border-radius: 14px; background: transparent;
+  color: var(--muted); font: inherit; font-weight: 500; font-size: 15px;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.nav-link svg, .theme-toggle svg { width: 21px; height: 21px; flex: none; }
+.nav-link:hover, .theme-toggle:hover { color: var(--ink); background: var(--chip); }
+.nav-link { z-index: 1; } /* icons sit above the sliding pill */
+
+/* THE SLIDING PILL: one blue shape behind the icons.
+   JavaScript moves it under the page you're on, or the one you just clicked. */
+.nav-indicator {
+  position: absolute; top: 5px; left: 0;
+  width: 44px; height: 44px; border-radius: 14px;
+  background: var(--accent);
+  transform: translateX(var(--x, 5px));
+  transition: transform 0.32s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.nav-indicator.no-slide { transition: none; } /* used once on page load */
+.nav-link.is-active, .nav-link.is-active:hover { color: var(--on-accent); background: transparent; }
+.nav-divider { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+
+/* tooltip with the page name, on hover and keyboard focus */
+.nav-link::after, .theme-toggle::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translate(-50%, -4px);
+  padding: 5px 10px; border-radius: 8px;
+  background: var(--ink); color: var(--card);
+  font-size: 13px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.15s;
+}
+.nav-link:hover::after, .nav-link:focus-visible::after,
+.theme-toggle:hover::after, .theme-toggle:focus-visible::after {
+  opacity: 1; transform: translate(-50%, 0);
+}
+/* show the sun in dark mode, the moon in light mode */
+.icon-sun { display: none; }
+.is-dark .icon-sun { display: block; }
+.is-dark .icon-moon { display: none; }
+
+/* PHONE MENU ------------------------------------------------
+   On laptops these are hidden. On phones the icon bar is hidden instead,
+   and a ☰ button opens a panel of labelled pages that drops down from the top. */
+.menu-btn, .mobile-menu, .menu-backdrop { display: none; }
+
+@media (max-width: 640px) {
+  /* a blur filter would trap the fixed backdrop inside the header, so use a solid colour here */
+  .site-header { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav { display: none; }
+  .site-header .wrap { position: relative; z-index: 3; } /* logo, flag and ☰ stay above the dimmed backdrop */
+
+  .menu-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; cursor: pointer;
+    background: var(--card); color: var(--ink);
+    box-shadow: 0 1px 2px rgba(21, 21, 31, 0.08);
+  }
+  .menu-btn svg { width: 22px; height: 22px; }
+  .menu-btn .icon-close { display: none; }
+  .menu-open .menu-btn .icon-close { display: block; }
+  .menu-open .menu-btn .icon-menu { display: none; }
+
+  /* the panel: hidden until .menu-open is on the header */
+  .mobile-menu {
+    display: flex; flex-direction: column; gap: 4px;
+    position: absolute; top: calc(100% - 4px); z-index: 2;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    padding: 8px; border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 18px 40px rgba(21, 21, 31, 0.22);
+    opacity: 0; transform: translateY(-10px) scale(0.98); transform-origin: top right;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.25s;
+  }
+  .menu-open .mobile-menu {
+    opacity: 1; transform: none; visibility: visible;
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  }
+  /* dims the page behind the menu; tapping it closes the menu */
+  .menu-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 1;
+    background: rgba(14, 14, 20, 0.35);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  }
+  .menu-open .menu-backdrop { opacity: 1; pointer-events: auto; }
+
+  /* one row per page: icon + name, big enough for a thumb */
+  .menu-link {
+    display: flex; align-items: center; gap: 14px;
+    height: auto; min-height: 52px; padding: 0 16px; border: 0; border-radius: 14px;
+    justify-content: flex-start;
+    background: transparent; color: var(--ink); font: inherit; font-size: 17px; font-weight: 500;
+    text-decoration: none; text-align: left; cursor: pointer; width: 100%;
+  }
+  .menu-link svg { width: 22px; height: 22px; flex: none; color: var(--muted); }
+  .menu-link:active { background: var(--chip); }
+  .menu-link[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+  .menu-link[aria-current="page"] svg { color: var(--on-accent); }
+  .menu-link::after { display: none; } /* no hover tooltips on phones */
+  .menu-divider { height: 1px; background: var(--line); margin: 4px 8px; }
+}
+
+/* 4. TILES ------------------------------------------------- */
+.tile {
+  background: var(--card); border-radius: var(--radius-lg);
+  padding: clamp(24px, 3.4vw, 36px);
+}
+.tile-link { text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transition: transform 0.25s ease; }
+.tile-link:hover { transform: translateY(-3px); }
+.tile-link.compact { justify-content: flex-start; }
+.tile--accent { background: var(--accent); color: var(--on-accent); }
+.tile--amber { background: var(--amber); color: #15151F; }
+.tile--deep { background: var(--deep); color: #FFFFFF; }
+.tile--deep .muted { color: var(--deep-muted); }
+.grow-2 { flex: 2 1 520px; }
+.grow-1 { flex: 1 1 280px; }
+
+.eyebrow { font-size: 14px; font-weight: 500; color: var(--muted); }
+.tile--accent .eyebrow, .tile--amber .eyebrow { color: inherit; opacity: 0.85; }
+.muted { color: var(--muted); }
+.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+.h-hero { font-size: clamp(38px, 6.2vw, 88px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; max-width: 1040px; }
+.h-page { font-size: clamp(38px, 5.4vw, 72px); font-weight: 700; letter-spacing: -0.04em; }
+.h-xl { font-size: clamp(40px, 5vw, 56px); }
+.h-lg { font-size: 40px; }
+.h-md { font-size: 28px; letter-spacing: -0.02em; }
+.h-sm { font-size: 20px; letter-spacing: -0.01em; line-height: 1.25; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 62ch; }
+.prose { display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.65; max-width: 65ch; }
+.accent-text { color: var(--accent); }
+
+.tile-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.more { font-size: 14px; font-weight: 500; color: var(--muted); }
+.more:hover { color: var(--ink); }
+
+/* 5. SMALL PIECES ------------------------------------------ */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  border-radius: 999px; background: var(--chip); text-decoration: none; font-weight: 500;
+  border: 0; font: inherit; font-weight: 500; color: inherit; cursor: pointer;
+}
+.btn:hover { filter: brightness(0.96); }
+.btn--solid { background: var(--ink); color: var(--card); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--chip); }
+.pill--glass { background: rgba(255, 255, 255, 0.2); }
+.pill--dark { background: rgba(21, 21, 31, 0.1); }
+.pill--ok { background: var(--ok-bg); color: var(--ok-ink); padding: 8px 16px; font-size: 15px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok-dot); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border-radius: 12px; background: var(--chip); font-size: 15px; font-weight: 500; }
+.tile--accent .chip { background: rgba(255, 255, 255, 0.18); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: var(--chip); border-radius: 14px; }
+
+/* list rows: notes on the home page and notes page */
+.rows { display: flex; flex-direction: column; }
+.rowlink {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+  padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none;
+}
+.rowlink:hover .h-sm { color: var(--accent); }
+.rowlink .date { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* timeline on the about page */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 6px 24px;
+  padding: 18px 0; border-top: 1px solid var(--line);
+}
+.timeline .when { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; }
+@media (max-width: 520px) { .timeline li { grid-template-columns: 1fr; } }
+
+/* career path on the about page */
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.path .step { padding: 12px 18px; border-radius: 14px; background: var(--chip); font-weight: 500; }
+.path .step.now { background: var(--accent); color: var(--on-accent); }
+.path .arrow { color: var(--muted); }
+
+/* case studies on the work page */
+.case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 8px; }
+.case-grid h3 { font-size: 15px; letter-spacing: 0; font-weight: 700; margin-bottom: 8px; }
+.case-grid p, .case-grid li { font-size: 16px; line-height: 1.6; }
+.case-grid ul { margin: 0; padding-left: 18px; }
+.tile--accent .case-grid h3 { opacity: 0.85; }
+
+.shot {
+  aspect-ratio: 16 / 10; max-width: 100%; max-height: 380px; width: 100%; border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.14); border: 1.5px dashed rgba(255, 255, 255, 0.45);
+  display: grid; place-items: center; font-weight: 500; text-align: center; padding: 16px;
+}
+
+/* notes filter */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--chip); color: var(--ink); font: inherit; font-weight: 500;
+}
+.filter[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+.tag { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* photo grid on memories */
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+.album-grid .wide { grid-column: span 2; }
+@media (max-width: 480px) { .album-grid .wide { grid-column: auto; } }
+.photo {
+  aspect-ratio: 4 / 3; max-width: 100%; border-radius: var(--radius-md); overflow: hidden;
+  display: flex; align-items: flex-end; padding: 14px; color: var(--muted); font-size: 14px;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.ph-1 { background: var(--ph-1); } .ph-2 { background: var(--ph-2); } .ph-3 { background: var(--ph-3); }
+.album-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 20px; }
+.album-card { text-decoration: none; color: var(--ink); font-weight: 700; }
+.album-card .photo { margin-bottom: 10px; }
+
+/* 6. FOOTER ------------------------------------------------ */
+.site-footer .wrap {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 16px; padding-block: 8px 40px; color: var(--muted);
+}
+.copy-email {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  padding: 0 16px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--card); color: var(--ink); font: inherit; font-weight: 700;
+}
+
+/* 7. ANIMATIONS --------------------------------------------
+   Everything is visible by default. Animations only play
+   "from" hidden "to" visible, so nothing gets stuck invisible. */
+@keyframes rise { from { opacity: 0; transform: translateY(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes word { from { opacity: 0; transform: translateY(0.45em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.anim { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+.anim-fade { animation: fade 0.6s ease both; animation-delay: var(--d, 0ms); }
+.w { display: inline-block; animation: word 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(300ms + var(--i) * 45ms); }
+
+/* Tiles further down animate as you scroll to them (in browsers that support it) */
+@supports (animation-timeline: view()) {
+  .anim.on-scroll { animation-delay: 0ms; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+}
+/* Respect people who turn animations off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .anim, .anim-fade, .w { animation: none; }
+  .nav-indicator { transition: none; }
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  .tile-link:hover { transform: none; }
+}

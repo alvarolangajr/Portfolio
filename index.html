@@ -1,454 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <!-- Basic page setup and metadata -->
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alvaro Langa Jr.</title>
+  <meta name="description" content="Alvaro Langa Jr. is a computer science student in Berlin building Stork and EDMA.">
+  <!-- Apply a saved dark/light choice before the page paints (avoids a white flash) -->
+  <script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); if (sessionStorage.getItem("lang") === "pt") document.documentElement.classList.add("lang-pt"); } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;display=swap">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Alvaro<span>.</span></a>
+      <nav class="nav" aria-label="Main">
+        <span class="nav-indicator no-slide" style="--x: 5px" aria-hidden="true"></span>
+      <a class="nav-link is-active" href="index.html" data-tip="Home" aria-label="Home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
+      <a class="nav-link" href="about.html" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></a>
+      <a class="nav-link" href="work.html" data-tip="Work" aria-label="Work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></a>
+      <a class="nav-link" href="notes.html" data-tip="Notes" aria-label="Notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M9.5 8h5"></path><path d="M9.5 12H16"></path><path d="M9.5 16H14"></path></svg></a>
+      <a class="nav-link" href="memories.html" data-tip="Memories" aria-label="Memories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <button class="theme-toggle" type="button" data-tip="Dark mode" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button>
+      </nav>
+      <button class="lang-toggle" type="button" data-tip="Português" aria-label="Mudar para português"><svg class="flag flag-pt" viewBox="0 0 30 30" aria-hidden="true"><rect width="12" height="30" fill="#046A38"></rect><rect x="12" width="18" height="30" fill="#DA291C"></rect><circle cx="12" cy="15" r="6.6" fill="none" stroke="#FFE900" stroke-width="1.3"></circle><path d="M5.8 13.2 Q12 11.4 18.2 13.2 M5.6 16.6 Q12 18.6 18.4 16.6" fill="none" stroke="#FFE900" stroke-width=".9"></path><path d="M8.3 11h7.4v5.2a3.7 3.7 0 0 1-7.4 0z" fill="#DA291C" stroke="#FFFFFF" stroke-width=".35"></path><rect x="8.55" y="11.45" width=".9" height=".9" fill="#FFE900"></rect><rect x="14.55" y="11.45" width=".9" height=".9" fill="#FFE900"></rect><rect x="8.55" y="13.55" width=".9" height=".9" fill="#FFE900"></rect><rect x="14.55" y="13.55" width=".9" height=".9" fill="#FFE900"></rect><rect x="8.95" y="16.05" width=".9" height=".9" fill="#FFE900"></rect><rect x="14.15" y="16.05" width=".9" height=".9" fill="#FFE900"></rect><rect x="11.55" y="18.15" width=".9" height=".9" fill="#FFE900"></rect><path d="M9.9 12.1h4.2v3.9a2.1 2.1 0 0 1-4.2 0z" fill="#FFFFFF"></path><rect x="11.45" y="12.20" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="10.05" y="13.90" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="11.45" y="13.90" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="12.85" y="13.90" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect><rect x="11.45" y="15.60" width="1.1" height="1.4" rx=".3" fill="#002B7F"></rect></svg><svg class="flag flag-gb" viewBox="15 0 30 30" aria-hidden="true"><clipPath id="gb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"></path></clipPath><rect width="60" height="30" fill="#012169"></rect><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#gb-t)" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></svg></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg><svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+    <!-- Phones only: the menu that drops down from the top -->
+    <div class="menu-backdrop" aria-hidden="true"></div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Menu">
+        <a class="menu-link" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Home</span></a>
+        <a class="menu-link" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg><span>About</span></a>
+        <a class="menu-link" href="work.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg><span>Work</span></a>
+        <a class="menu-link" href="notes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><rect width="16" height="20" x="4" y="2" rx="2"></rect><path d="M9.5 8h5"></path><path d="M9.5 12H16"></path><path d="M9.5 16H14"></path></svg><span>Notes</span></a>
+        <a class="menu-link" href="memories.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg><span>Memories</span></a>
+      <span class="menu-divider" aria-hidden="true"></span>
+      <button class="theme-toggle menu-link" type="button" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><span class="theme-label" data-i18n-skip>Dark mode</span></button>
+    </nav>
+  </header>
+  <main class="wrap stack">
 
-    <!-- Browser tab title -->
-    <title>Alvaro Langa Junior | Portfolio</title>
+    <!-- Intro -->
+    <section class="tile anim" style="--d: 0ms; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; gap: 40px">
+      <h1 class="h-hero" data-split>I'm Alvaro, a CS student in Berlin, from Mozambique. I build apps, write about what breaks, and <span class="accent-text">learn in public.</span></h1>
+      <div class="anim-fade" style="--d: 1300ms; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+        <div class="btn-row">
+          <a class="btn btn--solid" href="assets/CV.pdf">CV</a>
+          <a class="btn" href="https://github.com/alvarolangajr">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/alvaro-langa-jr">LinkedIn</a>
+        </div>
+        <span class="pill pill--ok"><span class="dot"></span>Open to internships</span>
+      </div>
+    </section>
 
-    <!-- Short description for search engines / page info -->
-    <meta
-      name="description"
-      content="Portfolio of Alvaro Langa Junior, a Computer Science student building web applications and practical software projects."
-    />
+    <!-- Projects -->
+    <div class="row">
+      <a class="tile tile--accent tile-link grow-2 anim" style="--d: 1450ms; min-height: 280px" href="work.html#stork">
+        <div class="tile-head"><span class="eyebrow">Building · App</span><span class="pill pill--glass">v2.6</span></div>
+        <div>
+          <h2 class="h-xl">Stork</h2>
+          <p class="lead" style="margin-top: 12px; opacity: 0.92">A language-learning app I'm building while learning German myself. Accounts, guest mode, EU-hosted backend.</p>
+        </div>
+        <strong>Read the case study →</strong>
+      </a>
+      <a class="tile tile--amber tile-link grow-1 anim" style="--d: 1600ms" href="work.html#edma">
+        <div class="tile-head"><span class="eyebrow">Client · Web</span><span class="pill pill--dark">In progress</span></div>
+        <div>
+          <h2 class="h-lg">EDMA</h2>
+          <p style="margin-top: 10px">Sales site for a construction business in Mozambique. Built around WhatsApp leads.</p>
+        </div>
+        <strong>Follow the build →</strong>
+      </a>
+    </div>
 
-    <!-- Main stylesheet -->
-    <link rel="stylesheet" href="style.css" />
-  </head>
-
-  <body>
-    <!-- =========================
-         HEADER
-         Contains desktop and mobile navigation
-    ========================== -->
-    <header>
-
-      <!-- Desktop navigation bar -->
-      <nav id="desktop-nav" aria-label="Main navigation">
-        <!-- Portfolio name / logo text -->
-        <div class="logo">Alvaro Langa Junior</div>
-
-        <!-- Main navigation links -->
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+    <!-- Notes + Now -->
+    <div class="row">
+      <section class="tile grow-2 anim on-scroll" style="--d: 1750ms">
+        <div class="tile-head"><h2 class="h-md">Notes</h2><a class="more" href="notes.html">All notes →</a></div>
+        <div class="rows" style="margin-top: 16px">
+          <a class="rowlink" href="notes.html"><span><span class="h-sm" style="display:block; font-weight:700">Adding guest mode to Stork without breaking auth</span><span class="muted" style="display:block; margin-top:4px">What I learned wiring Supabase sessions for users who never sign up.</span></span><span class="date">Coming soon</span></a>
+          <a class="rowlink" href="notes.html"><span><span class="h-sm" style="display:block; font-weight:700">I tested my app against Duolingo. It lost.</span><span class="muted" style="display:block; margin-top:4px">Where Stork falls short, and what I'm fixing first.</span></span><span class="date">Coming soon</span></a>
+          <a class="rowlink" href="notes.html"><span><span class="h-sm" style="display:block; font-weight:700">Building a website for a business in Mozambique</span><span class="muted" style="display:block; margin-top:4px">Why WhatsApp beat a contact form.</span></span><span class="date">Coming soon</span></a>
+        </div>
+      </section>
+      <section class="tile tile--deep grow-1 anim on-scroll" style="--d: 1850ms">
+        <h2 class="h-md">Now</h2>
+        <p class="muted" style="margin-top: 6px; font-size: 14px">Updated October 2026 · Berlin</p>
+        <ul class="list" style="margin-top: 22px; line-height: 1.45">
+          <li><span class="muted">Building</span><br>Stork. Next: AWS deploy and security hardening</li>
+          <li><span class="muted">Studying</span><br>AWS Cloud Practitioner, then Cisco CCST Cybersecurity</li>
+          <li><span class="muted">Learning</span><br>German, A2 → B1</li>
+          <li><span class="muted">Looking for</span><br>An internship in backend or cloud</li>
         </ul>
-      </nav>
-
-      <!-- Mobile navigation bar -->
-      <nav id="hamburger-nav" aria-label="Mobile navigation">
-        <!-- Portfolio name / logo text -->
-        <div class="logo">Alvaro Langa Junior</div>
-
-        <div class="hamburger-menu">
-          <!-- Hamburger icon button -->
-          <div class="hamburger-icon" onclick="toggleMenu()">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-
-          <!-- Mobile menu links -->
-          <ul class="menu-links">
-            <li><a href="#about" onclick="toggleMenu()">About</a></li>
-            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-            <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
-
-    <!-- =========================
-         MAIN CONTENT
-         All main sections of the portfolio
-    ========================== -->
-    <main>
-
-      <!-- =========================
-           HERO / PROFILE SECTION
-           Intro area with picture, title, buttons, and social links
-      ========================== -->
-      <section id="profile">
-
-        <!-- Profile image container -->
-        <div class="section__pic-container">
-          <img src="./assets/1729444056603.jpeg" alt="Portrait of Alvaro Langa Junior" />
-        </div>
-
-        <!-- Intro text and actions -->
-        <div class="section__text">
-          <!-- Small intro line -->
-          <p class="section__text__p1">Hello, I'm</p>
-
-          <!-- Main name heading -->
-          <h1 class="title">Alvaro</h1>
-
-          <!-- Role / subtitle -->
-          <p class="section__text__p2">Computer Science Student | Web Developer</p>
-
-          <!-- Main action buttons -->
-          <div class="btn-container">
-            <!-- CV link -->
-            <a href="./assets/CV.pdf" class="btn btn-color-2" target="_blank" rel="noopener noreferrer">
-              Download CV
-            </a>
-
-            <!-- Scroll to contact section -->
-            <a href="#contact" class="btn btn-color-1">
-              Contact Info
-            </a>
-          </div>
-
-          <!-- Social media links -->
-          <div id="socials-container">
-            <!-- LinkedIn -->
-            <a
-              href="http://linkedin.com/in/alvaro-langa-jr"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit LinkedIn profile"
-            >
-              <img src="./assets/linkedin.png" alt="LinkedIn profile" class="icon" />
-            </a>
-
-            <!-- GitHub -->
-            <a
-              href="https://github.com/alvarolangajr"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit GitHub profile"
-            >
-              <img src="./assets/github.png" alt="GitHub profile" class="icon" />
-            </a>
-          </div>
-        </div>
       </section>
-
-      <!-- =========================
-           ABOUT SECTION
-           Short background, education, and experience summary
-      ========================== -->
-      <section id="about">
-        <!-- Section label -->
-        <p class="section__text__p1">Get To Know More</p>
-
-        <!-- Section title -->
-        <h2 class="title">About Me</h2>
-
-        <div class="about-details-container">
-
-          <!-- Small summary cards -->
-          <div class="about-containers">
-            <!-- Experience card -->
-            <article class="details-container">
-              <img src="./assets/experience.png" alt="Experience icon" class="icon" />
-              <h3>Experience</h3>
-              <p>Customer Support Representative <br />(Remote)</p>
-            </article>
-
-            <!-- Education card -->
-            <article class="details-container">
-              <img src="./assets/education.png" alt="Education icon" class="icon" />
-              <h3>Education</h3>
-              <p>B.Sc. Computer Science <br />(In Progress)</p>
-            </article>
-          </div>
-
-          <!-- Main about text -->
-          <div class="text-container">
-            <p>
-              I am a Computer Science student driven by curiosity and a love for technology.
-              With a background in customer support, I bring the ability to solve real-world
-              problems and communicate effectively within a team.
-            </p>
-
-            <p>
-              During my time at <strong>Krämer Marktforschung GmbH</strong>, I conducted interviews
-              with individuals across the world, earned positive feedback from clients, and was
-              praised by my
-              <a
-                href="assets/Letter of Recomendation.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >manager</a>.
-            </p>
-
-            <p>
-              Now, I'm eager to apply my coding skills to real-world projects and collaborate
-              with others to build useful solutions.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================
-           EXPERIENCE SECTION
-           Skills and tools / frameworks
-      ========================== -->
-      <section id="experience">
-        <!-- Section label -->
-        <p class="section__text__p1">Explore My</p>
-
-        <!-- Section title -->
-        <h2 class="title">Experience</h2>
-
-        <div class="experience-details-container">
-          <div class="about-containers">
-
-            <!-- Skills card -->
-            <article class="details-container">
-              <h3 class="experience-sub-title">Skills</h3>
-
-              <div class="article-container">
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>HTML</h4><p>Advanced</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>CSS</h4><p>Advanced</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>SQL</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>JavaScript</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>R Programming</h4><p>Basic</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>React</h4><p>Intermediate</p></div>
-                </article>
-              </div>
-            </article>
-
-            <!-- Tools / frameworks card -->
-            <article class="details-container">
-              <h3 class="experience-sub-title">Programs & Frameworks</h3>
-
-              <div class="article-container">
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Flutter</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>GitHub</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Visual Studio Code</h4><p>Advanced</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>JetBrains Toolbox</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Git</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>MySQL</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Canva</h4><p>Advanced</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Photoshop</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Premiere Pro</h4><p>Intermediate</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Google Workspace</h4><p>Advanced</p></div>
-                </article>
-
-                <article>
-                  <img src="./assets/checkmark.png" alt="" class="icon" />
-                  <div><h4>Microsoft Office</h4><p>Advanced</p></div>
-                </article>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================
-           PROJECTS SECTION
-           Featured projects with image, description, stack, and link
-      ========================== -->
-   <p class="section__text__p1">Browse My Recent</p>
-<h2 class="title">Projects</h2>
-
-<div class="projects-grid">
-  <!-- Project 1 -->
-  <article class="project-card">
-    <div class="project-content">
-      <h3 class="project-title">Bank System</h3>
-      <p class="project-description">
-        A Java-based banking system that handles account operations, transactions,
-        and object-oriented program structure.
-      </p>
-
-      <div class="project-tags">
-        <span>Java</span>
-        <span>OOP</span>
-        <span>CLI</span>
-      </div>
-
-      <div class="btn-container">
-        <a
-          class="btn btn-color-2 project-btn"
-          href="https://github.com/alvarolangajr/OuroBank"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-      </div>
     </div>
-  </article>
 
-  <!-- Project 2 -->
-  <article class="project-card">
-    <div class="project-content">
-      <h3 class="project-title">E-commerce Web App</h3>
-      <p class="project-description">
-        A responsive front-end shopping experience focused on product browsing,
-        layout structure, and clean UI presentation.
-      </p>
-
-      <div class="project-tags">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
+    <!-- Memories preview -->
+    <section class="tile anim on-scroll" style="--d: 1950ms">
+      <div class="tile-head"><h2 class="h-md">Memories</h2><a class="more" href="memories.html">All photos →</a></div>
+      <div class="album-cards">
+        <a class="album-card" href="memories.html#berlin"><div class="photo ph-1">[PHOTO]</div>Berlin</a>
+        <a class="album-card" href="memories.html#maputo"><div class="photo ph-2">[PHOTO]</div>Maputo</a>
+        <a class="album-card" href="memories.html#everyday"><div class="photo ph-3">[PHOTO]</div>Everyday</a>
       </div>
+    </section>
 
-      <div class="btn-container">
-        <a
-          class="btn btn-color-2 project-btn"
-          href="https://github.com/alvarolangajr/ZayStore"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-      </div>
-    </div>
-  </article>
-
-  <!-- Project 3 -->
-  <article class="project-card">
-    <div class="project-content">
-      <h3 class="project-title">Password Manager</h3>
-      <p class="project-description">
-        A security-focused project built to store and organize credentials with a
-        simple interface and privacy-minded structure.
-      </p>
-
-      <div class="project-tags">
-        <span>Java</span>
-        <span>Security</span>
-        <span>Desktop App</span>
-      </div>
-
-      <div class="btn-container">
-        <a
-          class="btn btn-color-2 project-btn"
-          href="https://github.com/alvarolangajr/Password-Manager"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-      </div>
-    </div>
-  </article>
-</div>
-
-      <!-- =========================
-           CONTACT SECTION
-           Email and LinkedIn contact details
-      ========================== -->
-      <section id="contact">
-        <!-- Section label -->
-        <p class="section__text__p1">Get In Touch</p>
-
-        <!-- Section title -->
-        <h2 class="title">Contact Me</h2>
-
-        <div class="contact-info-upper-container">
-          <!-- Email contact -->
-          <div class="contact-info-container">
-            <img src="./assets/email.png" alt="Email icon" class="icon contact-icon email-icon" />
-            <p><a href="mailto:alangajr05@gmail.com">alangajr05@gmail.com</a></p>
-          </div>
-
-          <!-- LinkedIn contact -->
-          <div class="contact-info-container">
-            <img src="./assets/linkedin.png" alt="LinkedIn icon" class="icon contact-icon" />
-            <p>
-              <a
-                href="http://linkedin.com/in/alvaro-langa-jr"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-              </a>
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =========================
-         FOOTER
-         Repeated navigation and copyright
-    ========================== -->
-    <footer>
-      <nav aria-label="Footer navigation">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+    <!-- Work & About teasers -->
+    <div class="row">
+      <a class="tile tile-link grow-1 anim on-scroll" style="--d: 2050ms" href="work.html">
+        <div><h2 class="h-md">Work</h2><p class="muted" style="margin-top: 6px">Case studies, coursework and the tools I use.</p></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">Node / Express</span><span class="chip">Supabase</span></div>
+        <strong>See all work →</strong>
+      </a>
+      <a class="tile tile-link grow-1 anim on-scroll" style="--d: 2150ms" href="about.html">
+        <div><h2 class="h-md">About</h2><p class="muted" style="margin-top: 6px">Where I'm from, what I'm studying and where I'm heading.</p></div>
+        <ul class="list">
+          <li>BSc Computer Science <span class="muted">· GISMA, Berlin</span></li>
+          <li>Speaks Portuguese, English and some German</li>
         </ul>
-      </nav>
-
-      <p>Copyright &#169; 2025 Alvaro Langa Junior. All Rights Reserved.</p>
-    </footer>
-
-    <!-- Main JavaScript file -->
-    <script src="script.js"></script>
-  </body>
+        <strong>More about me →</strong>
+      </a>
+    </div>
+  </main>
+  <footer class="site-footer anim on-scroll" style="--d: 2250ms">
+    <div class="wrap">
+      <span class="serif" style="font-size: 18px">Handcrafted in Berlin since 2026.</span>
+      <button class="copy-email" type="button" data-copy="alangajr05@gmail.com" aria-label="Copy email address alangajr05@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span class="copy-label">alangajr05@gmail.com</span></button>
+    </div>
+  </footer>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>
