@@ -22,8 +22,8 @@ window.PT = {
   "Copy email address alangajr05@gmail.com": "Copiar o email alangajr05@gmail.com",
 
   // ---- home page ----
-  "I'm Alvaro, a CS student in Berlin, from Mozambique. I build apps, write about what breaks, and":
-    "Sou o Alvaro, estudante de Ciências da Computação em Berlim, vindo de Moçambique. Crio apps, escrevo sobre o que corre mal e",
+  "I'm Alvaro, a final-year CS student in Berlin, from Mozambique. I build apps, write about what breaks, and":
+    "Sou o Alvaro, finalista de Ciências da Computação em Berlim, vindo de Moçambique. Crio apps, escrevo sobre o que corre mal e",
   "learn in public.": "aprendo em público.",
   "Open to internships": "Disponível para estágios",
 
@@ -39,21 +39,21 @@ window.PT = {
   "Follow the build →": "Acompanhar o projeto →",
 
   "All notes →": "Todas as notas →",
-  "Adding guest mode to Stork without breaking auth": "Adicionar o modo convidado ao Stork sem estragar o login",
+  "Adding guest mode to Laufl without breaking auth": "Adicionar o modo convidado ao Laufl sem estragar o login",
   "What I learned wiring Supabase sessions for users who never sign up.":
     "O que aprendi a gerir sessões no Supabase para quem nunca cria conta.",
   "I tested my app against Duolingo. It lost.": "Comparei a minha app com o Duolingo. Perdeu.",
-  "Where Stork falls short, and what I'm fixing first.": "Onde o Stork fica aquém e o que vou corrigir primeiro.",
+  "Where Laufl falls short, and what I'm fixing first.": "Onde o Laufl fica aquém e o que vou corrigir primeiro.",
   "Building a website for a business in Mozambique": "Criar um site para uma empresa em Moçambique",
   "Why WhatsApp beat a contact form.": "Porque é que o WhatsApp ganhou ao formulário de contacto.",
   "Coming soon": "Em breve",
 
   "Now": "Agora",
-  "Updated October 2026 · Berlin": "Atualizado em outubro de 2026 · Berlim",
+  "Updated December 2026 · Berlin": "Atualizado em dezembro de 2026 · Berlim",
   "Building": "A construir",
-  "Stork. Next: AWS deploy and security hardening": "Stork. A seguir: publicar na AWS e reforçar a segurança",
+  "Laufl. Next: AWS deploy and security hardening": "Laufl. A seguir: publicar na AWS e reforçar a segurança",
   "Studying": "A estudar",
-  "AWS Cloud Practitioner, then Cisco CCST Cybersecurity": "AWS Cloud Practitioner e depois Cisco CCST Cybersecurity",
+  "Cisco cybersecurity, Ethical Hacker and AWS Cloud Practitioner courses": "Cursos da Cisco em cibersegurança, Ethical Hacker e AWS Cloud Practitioner",
   "Learning": "A aprender",
   "German, A2 → B1": "Alemão, A2 → B1",
   "Looking for": "À procura de",
@@ -88,10 +88,10 @@ window.PT = {
   // ---- about page ----
   "From Mozambique to Berlin, learning to build": "De Moçambique para Berlim, a aprender a criar",
   "things people use.": "coisas que as pessoas usam.",
-  "I'm Alvaro Langa Junior. I grew up in Mozambique and moved to Berlin to study Computer Science at GISMA University of Applied Sciences, where I've been since September 2023.":
-    "Sou o Alvaro Langa Junior. Cresci em Moçambique e mudei-me para Berlim para estudar Ciências da Computação na GISMA University of Applied Sciences, onde estou desde setembro de 2023.",
-  "I like the parts of software most people never see: the backend, the database, the login that just works. Right now I'm building Stork, a language-learning app, and a sales website for a construction business back home.":
-    "Gosto das partes do software que quase ninguém vê: o backend, a base de dados, o login que simplesmente funciona. Neste momento estou a criar o Stork, uma app para aprender línguas, e um site de vendas para uma empresa de construção na minha terra.",
+  "I'm Alvaro Langa Junior. I grew up in Mozambique and moved to Berlin to study Computer Science at GISMA University of Applied Sciences, where I've been since September 2023. I finish my degree in April 2027.":
+    "Sou o Alvaro Langa Junior. Cresci em Moçambique e mudei-me para Berlim para estudar Ciências da Computação na GISMA University of Applied Sciences, onde estou desde setembro de 2023. Termino o curso em abril de 2027.",
+  "I like the parts of software most people never see: the backend, the database, the login that just works. Right now I'm building Laufl, a language-learning app, and a sales website for a construction business back home.":
+    "Gosto das partes do software que quase ninguém vê: o backend, a base de dados, o login que simplesmente funciona. Neste momento estou a criar o Laufl, uma app para aprender línguas, e um site de vendas para uma empresa de construção na minha terra.",
   "I learn best by building, so this site is also where I write down what I figure out along the way.":
     "Aprendo melhor a construir, por isso este site é também onde registo o que vou descobrindo pelo caminho.",
   "Where I'm heading": "Para onde quero ir",
@@ -112,15 +112,18 @@ window.PT = {
   "· Acoustic Index, Berlin": "· Acoustic Index, Berlim",
   "A short sales role at an early-stage startup.": "Uma curta experiência em vendas numa startup em fase inicial.",
   "Apr – Jul 2024": "abr – jul 2024",
-  "International interviewer": "Entrevistador internacional",
+  "Customer service": "Apoio ao cliente",
   "· Krämer Marktforschung, remote": "· Krämer Marktforschung, remoto",
   "Interviewed people across Europe, the Americas and Africa in Portuguese and English.":
     "Entrevistei pessoas da Europa, das Américas e de África, em português e em inglês.",
-  "2023 – now": "2023 – presente",
+  "Sep 2023 – Apr 2027": "set 2023 – abr 2027",
+  "Sep – Oct 2026": "set – out 2026",
   "· GISMA University of Applied Sciences, Berlin": "· GISMA University of Applied Sciences, Berlim",
   "Certifications": "Certificações",
-  "· studying": "· a estudar",
-  "· next": "· a seguir",
+  "Junior Cybersecurity Analyst Career Path": "Percurso Junior Cybersecurity Analyst",
+  "· Cisco · in progress": "· Cisco · em curso",
+  "· AWS · in progress": "· AWS · em curso",
+  "Introduction to Modern AI": "Introdução à IA moderna",
   "Off the keyboard": "Longe do teclado",
   "Football": "Futebol",
   "Basketball": "Basquetebol",
@@ -138,15 +141,15 @@ window.PT = {
   "v2.6 · beta": "v2.6 · beta",
   "A language-learning app for people learning German. I started it while learning German myself in Berlin.":
     "Uma app para quem está a aprender alemão. Comecei-a enquanto eu próprio aprendia alemão em Berlim.",
-  "[SCREENSHOT OR SHORT VIDEO OF STORK]": "[CAPTURA DE ECRÃ OU VÍDEO CURTO DO STORK]",
+  "[SCREENSHOT OR SHORT VIDEO OF LAUFL]": "[CAPTURA DE ECRÃ OU VÍDEO CURTO DO LAUFL]",
   "What I built": "O que criei",
   "Sign-up, login and guest access": "Registo, login e acesso como convidado",
   "Supabase database and auth, hosted in Frankfurt so user data stays in the EU":
     "Base de dados e autenticação com Supabase, alojadas em Frankfurt para que os dados fiquem na UE",
   "Lessons and progress tracking": "Lições e acompanhamento do progresso",
   "What I learned": "O que aprendi",
-  "I tested Stork against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.":
-    "Comparei o Stork com o Duolingo e o Babbel. Eles ainda ganham nas lições e na qualidade do ensino, por isso é aí que vou investir o meu tempo.",
+  "I tested Laufl against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.":
+    "Comparei o Laufl com o Duolingo e o Babbel. Eles ainda ganham nas lições e na qualidade do ensino, por isso é aí que vou investir o meu tempo.",
   "What's next": "Próximos passos",
   "Deploy on AWS": "Publicar na AWS",
   "Security hardening": "Reforçar a segurança",
@@ -180,7 +183,11 @@ window.PT = {
   "Frameworks and services": "Frameworks e serviços",
   "Tools": "Ferramentas",
   "Git and GitHub": "Git e GitHub",
-  "[LAPTOP]": "[PORTÁTIL]",
+  "Personal project · Python": "Projeto pessoal · Python",
+  "A Flask app that analyses song lyrics, pulling data from an external API and showing the results in interactive charts.":
+    "Uma app em Flask que analisa letras de músicas, vai buscar dados a uma API externa e mostra os resultados em gráficos interativos.",
+  "Databases": "Bases de dados",
+  "REST APIs": "APIs REST",
 
   // ---- notes page ----
   "Short write-ups on what I'm": "Textos curtos sobre o que estou",

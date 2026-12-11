@@ -8,7 +8,7 @@ Computer Science student at GISMA in Berlin, from Mozambique. I build apps, writ
 
 - **Home** — a summary of everything: projects, notes, what I'm doing now
 - **About** — background, where I'm heading, languages, experience
-- **Work** — case studies (Stork, EDMA), coursework and toolkit
+- **Work** — case studies (Laufl, EDMA), coursework and toolkit
 - **Notes** — short write-ups, with a filter by topic
 - **Memories** — photo albums
 
