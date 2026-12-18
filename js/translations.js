@@ -138,15 +138,26 @@ window.PT = {
   "Things I've built, and what I'm": "O que já criei e o que estou",
   "building now.": "a criar agora.",
   "Case study · App · 2026": "Estudo de caso · App · 2026",
-  "v2.6 · beta": "v2.6 · beta",
-  "A language-learning app for people learning German. I started it while learning German myself in Berlin.":
-    "Uma app para quem está a aprender alemão. Comecei-a enquanto eu próprio aprendia alemão em Berlim.",
-  "[SCREENSHOT OR SHORT VIDEO OF LAUFL]": "[CAPTURA DE ECRÃ OU VÍDEO CURTO DO LAUFL]",
+  "v2.8 · beta": "v2.8 · beta",
+  "An app that teaches the German you need for life in Germany, step by step: finding a flat, registering your address, health insurance, the bank. I started it while learning German myself in Berlin.":
+    "Uma app que ensina o alemão de que precisas para viver na Alemanha, passo a passo: encontrar casa, registar a morada, o seguro de saúde, o banco. Comecei-a enquanto eu próprio aprendia alemão em Berlim.",
+  "Demo: from sign-up to the first lesson": "Demo: do registo à primeira lição",
+  "Today: your mission and next step": "Hoje: a tua missão e o próximo passo",
+  "Short lessons with instant feedback": "Lições curtas com correção imediata",
+  "Real-life steps with checklists": "Passos da vida real com listas de verificação",
+  "Start without an account": "Começa sem conta",
+  "Laufl demo: sign-up, a first lesson, the Today screen and the address registration checklist":
+    "Demo do Laufl: registo, uma primeira lição, o ecrã Hoje e a lista para registar a morada",
   "What I built": "O que criei",
-  "Sign-up, login and guest access": "Registo, login e acesso como convidado",
-  "Supabase database and auth, hosted in Frankfurt so user data stays in the EU":
-    "Base de dados e autenticação com Supabase, alojadas em Frankfurt para que os dados fiquem na UE",
-  "Lessons and progress tracking": "Lições e acompanhamento do progresso",
+  "Lessons from A1 to B1, each level a \"transit line\" of short units":
+    "Lições do A1 ao B1, cada nível uma \"linha de metro\" de unidades curtas",
+  "A guide to the real steps of moving to Berlin, with checklists and official sources":
+    "Um guia para os passos reais de quem se muda para Berlim, com listas de verificação e fontes oficiais",
+  "Spaced repetition, spoken conversations, streaks and a daily goal":
+    "Repetição espaçada, conversas faladas, sequências diárias e uma meta por dia",
+  "Optional accounts with a 6-digit email code, on Supabase hosted in Frankfurt so user data stays in the EU":
+    "Contas opcionais com um código de 6 dígitos por email, no Supabase alojado em Frankfurt para que os dados fiquem na UE",
+  "Works offline and installs on a phone": "Funciona offline e instala-se no telemóvel",
   "What I learned": "O que aprendi",
   "I tested Laufl against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.":
     "Comparei o Laufl com o Duolingo e o Babbel. Eles ainda ganham nas lições e na qualidade do ensino, por isso é aí que vou investir o meu tempo.",
