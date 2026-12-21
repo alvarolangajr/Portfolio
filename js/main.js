@@ -197,7 +197,7 @@ function setupCopyEmail() {
 }
 
 // ---------- 4. NOTES FILTER ----------
-// Buttons have data-filter="laufl". Notes have data-tags="laufl learning".
+// Buttons have data-filter="laeufi". Notes have data-tags="laeufi learning".
 function setupNotesFilter() {
   const buttons = document.querySelectorAll(".filter");
   const notes = document.querySelectorAll("[data-tags]");
@@ -361,11 +361,36 @@ function setupMobileMenu() {
 }
 
 // Everything inside <main> that needs JavaScript. Runs on load AND after every page swap.
+// Demo videos play silently on a loop while on screen. People who turn
+// animations off (or have no JavaScript) get the play button instead.
+function setupDemoVideos() {
+  const videos = document.querySelectorAll(".demo-video");
+  if (!videos.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      const video = entry.target;
+      if (entry.isIntersecting) {
+        if (video.preload === "none") video.preload = "auto";
+        const playing = video.play();
+        if (playing && playing.catch) playing.catch(function () { video.controls = true; });
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.4 });
+  videos.forEach(function (video) {
+    video.controls = false;
+    watcher.observe(video);
+  });
+}
+
 function setupPageContent() {
   rememberHeadlines();
   translatePage();
   splitHeadlines();
   setupNotesFilter();
+  setupDemoVideos();
 }
 
 // Run everything once the page has loaded
