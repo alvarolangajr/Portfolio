@@ -28,8 +28,8 @@ window.PT = {
   "Open to internships": "Disponível para estágios",
 
   "Building · App": "Em desenvolvimento · App",
-  "A language-learning app I'm building while learning German myself. Accounts, guest mode, EU-hosted backend.":
-    "Uma app para aprender línguas, que estou a criar enquanto eu próprio aprendo alemão. Contas, modo convidado e backend alojado na UE.",
+  "Learn the German you need for life in Germany: short lessons, plus a checklist for each step from your first flat to your bank account.":
+    "Aprende o alemão de que precisas para viver na Alemanha: lições curtas e uma lista para cada passo, da primeira casa à conta no banco.",
   "Read the case study →": "Ler o estudo de caso →",
 
   "Client · Web": "Cliente · Web",
@@ -39,11 +39,11 @@ window.PT = {
   "Follow the build →": "Acompanhar o projeto →",
 
   "All notes →": "Todas as notas →",
-  "Adding guest mode to Laufl without breaking auth": "Adicionar o modo convidado ao Laufl sem estragar o login",
+  "Adding guest mode to Läufi without breaking auth": "Adicionar o modo convidado ao Läufi sem estragar o login",
   "What I learned wiring Supabase sessions for users who never sign up.":
     "O que aprendi a gerir sessões no Supabase para quem nunca cria conta.",
   "I tested my app against Duolingo. It lost.": "Comparei a minha app com o Duolingo. Perdeu.",
-  "Where Laufl falls short, and what I'm fixing first.": "Onde o Laufl fica aquém e o que vou corrigir primeiro.",
+  "Where Läufi falls short, and what I'm fixing first.": "Onde o Läufi fica aquém e o que vou corrigir primeiro.",
   "Building a website for a business in Mozambique": "Criar um site para uma empresa em Moçambique",
   "Why WhatsApp beat a contact form.": "Porque é que o WhatsApp ganhou ao formulário de contacto.",
   "Coming soon": "Em breve",
@@ -51,7 +51,7 @@ window.PT = {
   "Now": "Agora",
   "Updated December 2026 · Berlin": "Atualizado em dezembro de 2026 · Berlim",
   "Building": "A construir",
-  "Laufl. Next: AWS deploy and security hardening": "Laufl. A seguir: publicar na AWS e reforçar a segurança",
+  "Läufi. Next: AWS deploy and security hardening": "Läufi. A seguir: publicar na AWS e reforçar a segurança",
   "Studying": "A estudar",
   "Cisco cybersecurity, Ethical Hacker and AWS Cloud Practitioner courses": "Cursos da Cisco em cibersegurança, Ethical Hacker e AWS Cloud Practitioner",
   "Learning": "A aprender",
@@ -90,8 +90,8 @@ window.PT = {
   "things people use.": "coisas que as pessoas usam.",
   "I'm Alvaro Langa Junior. I grew up in Mozambique and moved to Berlin to study Computer Science at GISMA University of Applied Sciences, where I've been since September 2023. I finish my degree in April 2027.":
     "Sou o Alvaro Langa Junior. Cresci em Moçambique e mudei-me para Berlim para estudar Ciências da Computação na GISMA University of Applied Sciences, onde estou desde setembro de 2023. Termino o curso em abril de 2027.",
-  "I like the parts of software most people never see: the backend, the database, the login that just works. Right now I'm building Laufl, a language-learning app, and a sales website for a construction business back home.":
-    "Gosto das partes do software que quase ninguém vê: o backend, a base de dados, o login que simplesmente funciona. Neste momento estou a criar o Laufl, uma app para aprender línguas, e um site de vendas para uma empresa de construção na minha terra.",
+  "I like the parts of software most people never see: the backend, the database, the login that just works. Right now I'm building Läufi, an app that teaches the German you need for life in Germany, and a sales website for a construction business back home.":
+    "Gosto das partes do software que quase ninguém vê: o backend, a base de dados, o login que simplesmente funciona. Neste momento estou a criar o Läufi, uma app que ensina o alemão de que precisas para viver na Alemanha, e um site de vendas para uma empresa de construção na minha terra.",
   "I learn best by building, so this site is also where I write down what I figure out along the way.":
     "Aprendo melhor a construir, por isso este site é também onde registo o que vou descobrindo pelo caminho.",
   "Where I'm heading": "Para onde quero ir",
@@ -146,8 +146,8 @@ window.PT = {
   "Short lessons with instant feedback": "Lições curtas com correção imediata",
   "Real-life steps with checklists": "Passos da vida real com listas de verificação",
   "Start without an account": "Começa sem conta",
-  "Laufl demo: sign-up, a first lesson, the Today screen and the address registration checklist":
-    "Demo do Laufl: registo, uma primeira lição, o ecrã Hoje e a lista para registar a morada",
+  "Läufi demo: sign-up, a first lesson, the Today screen and the address registration checklist":
+    "Demo do Läufi: registo, uma primeira lição, o ecrã Hoje e a lista para registar a morada",
   "What I built": "O que criei",
   "Lessons from A1 to B1, each level a \"transit line\" of short units":
     "Lições do A1 ao B1, cada nível uma \"linha de metro\" de unidades curtas",
@@ -159,8 +159,8 @@ window.PT = {
     "Contas opcionais com um código de 6 dígitos por email, no Supabase alojado em Frankfurt para que os dados fiquem na UE",
   "Works offline and installs on a phone": "Funciona offline e instala-se no telemóvel",
   "What I learned": "O que aprendi",
-  "I tested Laufl against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.":
-    "Comparei o Laufl com o Duolingo e o Babbel. Eles ainda ganham nas lições e na qualidade do ensino, por isso é aí que vou investir o meu tempo.",
+  "I tested Läufi against Duolingo and Babbel. They still win on lessons and teaching quality, so that's where I'm putting my time next.":
+    "Comparei o Läufi com o Duolingo e o Babbel. Eles ainda ganham nas lições e na qualidade do ensino, por isso é aí que vou investir o meu tempo.",
   "What's next": "Próximos passos",
   "Deploy on AWS": "Publicar na AWS",
   "Security hardening": "Reforçar a segurança",
